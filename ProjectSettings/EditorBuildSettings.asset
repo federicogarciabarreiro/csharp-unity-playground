@@ -1,0 +1,148 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: Assets/CSharpUnityPlayground/Scenes/Scene_00_MainMenu.unity
+    guid: ad6674b2ac0d4aa4b87a0fcd752ed811
+  - enabled: 1
+    path: Assets/CSharpUnityPlayground/Scenes/Scene_01_AddRemoveImmutable.unity
+    guid: 7c4c55b654eda7148b2bb9a45b6f66a5
+  - enabled: 1
+    path: Assets/CSharpUnityPlayground/Scenes/Scene_02_BatchChunk.unity
+    guid: 160c032ab0d9ef74b90937260904f858
+  - enabled: 1
+    path: Assets/CSharpUnityPlayground/Scenes/Scene_03_ClosestFarthest.unity
+    guid: 06853fb906c61244bbc0d791f98a301a
+  - enabled: 1
+    path: Assets/CSharpUnityPlayground/Scenes/Scene_04_RadiusCone.unity
+    guid: 17853f62ca3f4a445a237f24a2365029
+  - enabled: 1
+    path: Assets/CSharpUnityPlayground/Scenes/Scene_05_ShufflePickRandom.unity
+    guid: ea43080552e2a6f48b4db65e7573a761
+  - enabled: 1
+    path: Assets/CSharpUnityPlayground/Scenes/Scene_06_GridNeighbors.unity
+    guid: d5b966fc113c4b04291d5336d10c5027
+  - enabled: 1
+    path: Assets/CSharpUnityPlayground/Scenes/Scene_11_Builder.unity
+    guid: a3524879f0d8c24479f45f79c894d394
+  - enabled: 1
+    path: Assets/CSharpUnityPlayground/Scenes/Scene_12_Command.unity
+    guid: ff1f1f08d3ed269419e329340ffb718c
+  - enabled: 1
+    path: Assets/CSharpUnityPlayground/Scenes/Scene_13_Decorator.unity
+    guid: 39a52451bb8e08746b6cfebc916d6876
+  - enabled: 1
+    path: Assets/CSharpUnityPlayground/Scenes/Scene_14_Facade.unity
+    guid: 768e8682dfe6d1b4283a40214a3bf11f
+  - enabled: 1
+    path: Assets/CSharpUnityPlayground/Scenes/Scene_15_FactoryMethod.unity
+    guid: 10460d39e23e26d42ba8e5a6818b0bf4
+  - enabled: 1
+    path: Assets/CSharpUnityPlayground/Scenes/Scene_16_Flyweight.unity
+    guid: a69759c5009d33a45995ca1183f34a65
+  - enabled: 1
+    path: Assets/CSharpUnityPlayground/Scenes/Scene_17_MediatorEventBus.unity
+    guid: 9663451e520250d42bc9eeac47403838
+  - enabled: 1
+    path: Assets/CSharpUnityPlayground/Scenes/Scene_18_Memento.unity
+    guid: 0aaa678fb1668bf4aab0d4c2d075acdd
+  - enabled: 1
+    path: Assets/CSharpUnityPlayground/Scenes/Scene_19_ObjectPool.unity
+    guid: c2b57b3400c86f743bb4f6f205a5c7b4
+  - enabled: 1
+    path: Assets/CSharpUnityPlayground/Scenes/Scene_20_Observer.unity
+    guid: b155a56a2c596cd40977621e698ba664
+  - enabled: 1
+    path: Assets/CSharpUnityPlayground/Scenes/Scene_21_Prototype.unity
+    guid: 40852590b1a936f42bd32f4c91c1b6f3
+  - enabled: 1
+    path: Assets/CSharpUnityPlayground/Scenes/Scene_22_SingletonWrapper.unity
+    guid: 239d97ca326903a4db5656bd84d6a0c9
+  - enabled: 1
+    path: Assets/CSharpUnityPlayground/Scenes/Scene_23_State.unity
+    guid: 7a5a75bb44a6ce441970705bfef75adf
+  - enabled: 1
+    path: Assets/CSharpUnityPlayground/Scenes/Scene_24_Strategy.unity
+    guid: 13eb4b85130b1fe4080ab423c25b1e1f
+  - enabled: 1
+    path: Assets/CSharpUnityPlayground/Scenes/Scene_25_WrapperAdapter.unity
+    guid: c1310ff614a17554983d0ca67880e593
+  - enabled: 1
+    path: Assets/CSharpUnityPlayground/Scenes/Scene_31_AStar.unity
+    guid: f5c220ebe84fa49438c43cb3cc2d7894
+  - enabled: 1
+    path: Assets/CSharpUnityPlayground/Scenes/Scene_32_BFS.unity
+    guid: 46248e4cc29570c4383704da75f4d5c8
+  - enabled: 1
+    path: Assets/CSharpUnityPlayground/Scenes/Scene_33_DFS.unity
+    guid: 473ee9884bb3d69488795b635d90279a
+  - enabled: 1
+    path: Assets/CSharpUnityPlayground/Scenes/Scene_34_Dijkstra.unity
+    guid: 99c6ca49bc19f514390de95c78ff8415
+  - enabled: 1
+    path: Assets/CSharpUnityPlayground/Scenes/Scene_35_FloodFill.unity
+    guid: 89f19f89801e1734c850b01cb76c536d
+  - enabled: 1
+    path: Assets/CSharpUnityPlayground/Scenes/Scene_36_MazeGeneration.unity
+    guid: a99650ec12b3ab842928a7d736bcec3c
+  - enabled: 1
+    path: Assets/CSharpUnityPlayground/Scenes/Scene_37_MergeSpatial.unity
+    guid: e2db3c0076aa9594488b1cb794c7e736
+  - enabled: 1
+    path: Assets/CSharpUnityPlayground/Scenes/Scene_41_Flocking.unity
+    guid: 2d11c8f6766bcb748a8bb31d53adf993
+  - enabled: 1
+    path: Assets/CSharpUnityPlayground/Scenes/Scene_42_FlowFields.unity
+    guid: b5f0d42bf312f5b4cbe9430a08a60df0
+  - enabled: 1
+    path: Assets/CSharpUnityPlayground/Scenes/Scene_43_ObstacleAvoidance.unity
+    guid: 07bda2fa83751614f888cb7970523f53
+  - enabled: 1
+    path: Assets/CSharpUnityPlayground/Scenes/Scene_44_PathFollowing.unity
+    guid: 6f20cc8136129af4ea72b612ed057159
+  - enabled: 1
+    path: Assets/CSharpUnityPlayground/Scenes/Scene_45_PursuitEvade.unity
+    guid: 52b59e76bda482d409f75160490d0cf3
+  - enabled: 1
+    path: Assets/CSharpUnityPlayground/Scenes/Scene_46_SeekFleeArrival.unity
+    guid: c70178ae8def76545a28b08a8e2e379c
+  - enabled: 1
+    path: Assets/CSharpUnityPlayground/Scenes/Scene_47_Wander.unity
+    guid: fffee32464b21214a8df793f3cb4d31e
+  - enabled: 1
+    path: Assets/CSharpUnityPlayground/Scenes/Scene_51_BehaviorTrees.unity
+    guid: a726ed0c191ad064a8c954e3d501ed5d
+  - enabled: 1
+    path: Assets/CSharpUnityPlayground/Scenes/Scene_52_GeneticAlgorithm.unity
+    guid: 64a809e022ae8da42a8c6ba9afaa6a6a
+  - enabled: 1
+    path: Assets/CSharpUnityPlayground/Scenes/Scene_53_GOAP.unity
+    guid: fabf436b66b82c446a3e90d00e9460c1
+  - enabled: 1
+    path: Assets/CSharpUnityPlayground/Scenes/Scene_54_UtilityAI.unity
+    guid: 12c21605ec5c2b24db76161fcbdb0927
+  - enabled: 1
+    path: Assets/CSharpUnityPlayground/Scenes/Scene_61_InventoryLootLinq.unity
+    guid: 16aee8f9a9b83ed4eb06b72f815f25cf
+  - enabled: 1
+    path: Assets/CSharpUnityPlayground/Scenes/Scene_62_TickSimulation.unity
+    guid: cf25afb19c03cf94d861fe6cb3867cc0
+  - enabled: 1
+    path: Assets/CSharpUnityPlayground/Scenes/Scene_63_TimeReplay.unity
+    guid: 389f11d5351ecd546b15073b93dcbd9c
+  - enabled: 1
+    path: Assets/CSharpUnityPlayground/Scenes/Scene_71_AsyncTasks.unity
+    guid: abc490ab54a2f3b4eb0149f2b3370ac3
+  - enabled: 1
+    path: Assets/CSharpUnityPlayground/Scenes/Scene_72_DataStructures.unity
+    guid: 20febe60b72409c4fb6937ccef55ce05
+  - enabled: 1
+    path: Assets/CSharpUnityPlayground/Scenes/Scene_91_XRDemo.unity
+    guid: 461e77275591a8846ab018fb4659afe1
+  m_configObjects:
+    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  m_UseUCBPForAssetBundles: 0

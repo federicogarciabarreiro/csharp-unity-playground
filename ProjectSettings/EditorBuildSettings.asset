@@ -140,8 +140,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/CSharpUnityPlayground/Scenes/Scene_72_DataStructures.unity
     guid: 20febe60b72409c4fb6937ccef55ce05
-  - enabled: 1
-    path: Assets/CSharpUnityPlayground/Scenes/Scene_91_XRDemo.unity
+  - enabled: 0
+    path: Assets/CSharpUnityPlayground/Scenes/development_Scene_91_XRDemo.unity
     guid: 461e77275591a8846ab018fb4659afe1
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

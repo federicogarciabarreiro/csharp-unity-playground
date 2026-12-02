@@ -18,6 +18,8 @@ Está montado en Unity 6000.3.10f1. En la [guía de demos](DEMO_GUIDE.md) resumo
 
 Las [herramientas auxiliares](DEMO_GUIDE.md#herramientas-auxiliares) van aparte de las demos y se detallan en la guía.
 
+- [Demo integrada y XR](DEMO_GUIDE.md#demo-integrada-y-xr): propuesta de centro logístico con drones que combina patrones y algoritmos del proyecto.
+
 ## Autoría y licencia
 
 Federico Garcia Barreiro — Licencia MIT.

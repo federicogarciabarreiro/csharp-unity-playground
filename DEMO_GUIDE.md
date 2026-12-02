@@ -319,3 +319,19 @@ Piezas pequeñas pensadas para reutilizar en escenas o prototipos sin rehacer la
 - **Qué pasa:** Los fundidos de pantalla, cambios de pista de música o transiciones de cámara suelen repetirse entre escenas con pequeños cambios.
 - **Qué aporta:** `CanvasFadeController` gestiona el alpha y el bloqueo de interacción de un `CanvasGroup`, `SimpleMusicPlayer` suaviza el cambio entre pistas y `CinemachineTransitionEvents` avisa cuando empieza o termina una mezcla si Cinemachine está presente.
 - **Código:** [CanvasFadeController.cs](Assets/CSharpUnityPlayground/08_AuxiliarSimulationTools/CanvasFadeController.cs), [SimpleMusicPlayer.cs](Assets/CSharpUnityPlayground/08_AuxiliarSimulationTools/SimpleMusicPlayer.cs), [CinemachineTransitionEvents.cs](Assets/CSharpUnityPlayground/08_AuxiliarSimulationTools/CinemachineTransitionEvents.cs)
+
+## Demo integrada y XR
+
+### Centro de logística con drones (propuesta en desarrollo)
+
+- **Qué pasa:** Los drones tienen que entregar paquetes, evitar choques y volver a cargar batería, aunque cambien los pasillos o el jugador provoque un problema.
+- **Qué será:** Una demostración de dos minutos en un patio 8×8 con tres drones. Desde una consola se podrá iniciar el turno, cambiar pasillos, provocar una incidencia, deshacer o rebobinar una acción y reiniciar. Al final se mostrarán las entregas completadas.
+- **Qué usaríamos y para qué:**
+  - **Ticks:** [FixedTickRunner.cs](Assets/CSharpUnityPlayground/06_SimulationTools/TickSimulation/FixedTickRunner.cs) hace que el turno avance al mismo ritmo aunque cambien los FPS.
+  - **Estados:** [State Machine](Assets/CSharpUnityPlayground/01_DesignPatterns/State/CubeStateContext.cs) ayuda a saber si cada dron está recogiendo, entregando, evitando algo o recargando, sin mezclar todas esas situaciones.
+  - **Command y Memento:** [Command](Assets/CSharpUnityPlayground/01_DesignPatterns/Command/CommandInvoker.cs) guarda las acciones de la consola y [Memento](Assets/CSharpUnityPlayground/01_DesignPatterns/Memento/CubeStateMemento.cs) permite volver a un estado anterior para deshacer o rebobinar.
+  - **Rutas y movimiento:** [A*](Assets/CSharpUnityPlayground/03_GraphsAndMazes/AStar/AStarPathfinder.cs) busca un camino por los pasillos abiertos; [Path Following](Assets/CSharpUnityPlayground/04_Steering/PathFollowing/PathFollowingSteering.cs) ayuda a seguirlo sin giros bruscos, y [Obstacle Avoidance](Assets/CSharpUnityPlayground/04_Steering/ObstacleAvoidance/ObstacleAvoidanceSteering.cs) a esquivar.
+  - **Eventos:** [Event Bus](Assets/CSharpUnityPlayground/01_DesignPatterns/MediatorEventBus/PlaygroundEventBus.cs) avisa al HUD cuando hay una entrega o una alerta, sin que los drones tengan que conocer la interfaz.
+  - **Pool y datos compartidos:** [Object Pool](Assets/CSharpUnityPlayground/01_DesignPatterns/ObjectPool/CubeObjectPool.cs) reutiliza señales; [Flyweight](Assets/CSharpUnityPlayground/01_DesignPatterns/Flyweight/CubeFlyweightFactory.cs) comparte datos iguales entre drones.
+  - **LINQ:** serviría para preparar las listas y calcular el resumen al final, no para tomar decisiones en cada frame.
+- **PC y XR:** En PC se podrá jugar con teclado, ratón y botones en pantalla. En XR se usarán los controles o el puntero del visor para pulsar esos mismos botones. La simulación y las reglas serán las mismas.

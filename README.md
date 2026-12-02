@@ -4,6 +4,8 @@ Espacio de pruebas con ejemplos pequeños de C# y Unity centrados en el código:
 
 Está montado en Unity 6000.3.10f1. En la [guía de demos](DEMO_GUIDE.md) resumo qué problema busca resolver cada ejemplo y enlazo al código.
 
+- [Despliegue en WebGL](https://csharp-unity-playground.fedegarbar.workers.dev)
+
 ## Módulos
 
 - [Extensiones LINQ](DEMO_GUIDE.md#extensiones-linq): filtros, búsquedas, lotes y consultas de grilla.

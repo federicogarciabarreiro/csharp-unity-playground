@@ -322,16 +322,23 @@ Piezas pequeñas pensadas para reutilizar en escenas o prototipos sin rehacer la
 
 ## Demo integrada y XR
 
-### Centro de logística con drones (propuesta en desarrollo)
+### Centro de control e IA multi-dron (`09_IntegratedDemo`)
 
-- **Qué pasa:** Los drones tienen que entregar paquetes, evitar choques y volver a cargar batería, aunque cambien los pasillos o el jugador provoque un problema.
-- **Qué será:** Una demostración de dos minutos en un patio 8×8 con tres drones. Desde una consola se podrá iniciar el turno, cambiar pasillos, provocar una incidencia, deshacer o rebobinar una acción y reiniciar. Al final se mostrarán las entregas completadas.
-- **Qué usaríamos y para qué:**
-  - **Ticks:** [FixedTickRunner.cs](Assets/CSharpUnityPlayground/06_SimulationTools/TickSimulation/FixedTickRunner.cs) hace que el turno avance al mismo ritmo aunque cambien los FPS.
-  - **Estados:** [State Machine](Assets/CSharpUnityPlayground/01_DesignPatterns/State/CubeStateContext.cs) ayuda a saber si cada dron está recogiendo, entregando, evitando algo o recargando, sin mezclar todas esas situaciones.
-  - **Command y Memento:** [Command](Assets/CSharpUnityPlayground/01_DesignPatterns/Command/CommandInvoker.cs) guarda las acciones de la consola y [Memento](Assets/CSharpUnityPlayground/01_DesignPatterns/Memento/CubeStateMemento.cs) permite volver a un estado anterior para deshacer o rebobinar.
-  - **Rutas y movimiento:** [A*](Assets/CSharpUnityPlayground/03_GraphsAndMazes/AStar/AStarPathfinder.cs) busca un camino por los pasillos abiertos; [Path Following](Assets/CSharpUnityPlayground/04_Steering/PathFollowing/PathFollowingSteering.cs) ayuda a seguirlo sin giros bruscos, y [Obstacle Avoidance](Assets/CSharpUnityPlayground/04_Steering/ObstacleAvoidance/ObstacleAvoidanceSteering.cs) a esquivar.
-  - **Eventos:** [Event Bus](Assets/CSharpUnityPlayground/01_DesignPatterns/MediatorEventBus/PlaygroundEventBus.cs) avisa al HUD cuando hay una entrega o una alerta, sin que los drones tengan que conocer la interfaz.
-  - **Pool y datos compartidos:** [Object Pool](Assets/CSharpUnityPlayground/01_DesignPatterns/ObjectPool/CubeObjectPool.cs) reutiliza señales; [Flyweight](Assets/CSharpUnityPlayground/01_DesignPatterns/Flyweight/CubeFlyweightFactory.cs) comparte datos iguales entre drones.
-  - **LINQ:** serviría para preparar las listas y calcular el resumen al final, no para tomar decisiones en cada frame.
-- **PC y XR:** En PC se podrá jugar con teclado, ratón y botones en pantalla. En XR se usarán los controles o el puntero del visor para pulsar esos mismos botones. La simulación y las reglas serán las mismas.
+- **Qué pasa:** Tener decenas de ejemplos sueltos muestra cada pieza por separado, pero cuesta comprobar cómo conviven cuando varios sistemas actúan a la vez o cambiar entre escritorio y visor XR sin duplicar escenas ni controles.
+- **Qué aporta:** Reúne los módulos principales del proyecto en un centro de control circular con **12 mesas** alrededor de un tablero operativo donde trabajan drones en tiempo real. Cada mesa envía comandos o parámetros a través de una API limpia, manteniendo la lógica de simulación separada de los botones, palancas y cámaras.
+- **Las 12 mesas de un vistazo (qué se usa, por qué y objetivo final):**
+  - **Mesa 1 — Dron 1 (control y cámaras embarcadas):** usa una instancia aislada de agente autónomo y 3 cámaras con prioridades de Cinemachine para separar la telemetría de una unidad del resto; el objetivo es inspeccionar maniobras de cerca y en contexto sin tocar otras unidades.
+  - **Mesa 2 — Dron 2 (ajuste independiente):** aplica configuración y estado propios por entidad para evitar que un cambio en un dron altere a los demás; el objetivo es comprobar respuestas y parámetros aislados en tiempo real.
+  - **Mesa 3 — Coordinación de flota:** usa orquestación multi-agente y reparto de tareas para evitar que varios drones compitan por el mismo objetivo; el objetivo es ejecutar recogidas y entregas en paralelo con mayor rendimiento.
+  - **Mesa 4 — Patrones de movimiento y comportamiento:** combina `Strategy` y `State Machine` para cambiar reglas de desplazamiento o estados sin reescribir el controlador base; el objetivo es alternar comportamientos y formaciones sobre la marcha.
+  - **Mesa 5 — Generación de laberintos:** usa generación procedural de grid y muros para probar navegación en espacios cerrados y cambiantes; el objetivo es validar rutas en escenarios con pasillos y bloqueos variables.
+  - **Mesa 6 — Resolución de rutas (Dijkstra / A*):** aplica búsqueda en grafos con coste acumulado o heurística para evitar callejones sin salida; el objetivo es comparar caminos, coste acumulado y nodos explorados según el algoritmo elegido.
+  - **Mesa 7 — Planificación reactiva (GOAP):** usa planificación basada en metas y precondiciones para encadenar acciones según el estado del mundo; el objetivo es que el dron reaccione a imprevistos recalculando su plan en vivo.
+  - **Mesa 8 — Cajas y obstáculos en caliente:** usa generación dinámica de entidades y eventos para inyectar carga o bloqueos durante la partida; el objetivo es comprobar cómo responden rutas y planes ante cambios repentinos.
+  - **Mesa 9 — Unidades rivales / interferencias:** introduce agentes externos con prioridades propias para provocar competencia y evasión; el objetivo es poner a prueba la capacidad de esquiva y reasignación de objetivos.
+  - **Mesa 10 — Energía y recarga:** aplica gestión de recursos y umbrales críticos de batería para priorizar estaciones de carga; el objetivo es evitar paradas por falta de energía y retomar misiones de forma autónoma.
+  - **Mesa 11 — Parámetros globales (sliders):** desacopla controles continuos de variables de motor (velocidad, frecuencia, ritmo) mediante una interfaz común; el objetivo es estresar o ajustar la simulación sin tocar código.
+  - **Mesa 12 — Control maestro y conmutación PC / XR:** centraliza el estado de escena, el reinicio limpio y la transición entre modos; el objetivo es reiniciar el tablero sin errores y pasar de escritorio a XR cuando haga falta.
+- **PC y XR con la misma base:**
+  - **En PC:** Un HUD ligero (`OnGUI`, ocultable con `F1`) permite saltar entre las 12 mesas y una vista panorámica alternativa ajustando prioridades de **Cinemachine**, mientras que el nuevo **Input System** reutiliza los mismos interactuables de XR mediante raycast para pulsar botones y arrastrar palancas con el ratón.
+  - **En XR:** **OpenXR** arranca bajo demanda desde el HUD sin reiniciar la escena, activando un `XR Origin` con `CharacterController` para moverse con colisiones seguras por la sala de control y accionar botones (`poke`) y palancas directamente con las manos o mandos.

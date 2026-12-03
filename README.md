@@ -18,7 +18,7 @@ Está montado en Unity 6000.3.10f1. En la [guía de demos](DEMO_GUIDE.md) resumo
 
 Las [herramientas auxiliares](DEMO_GUIDE.md#herramientas-auxiliares) van aparte de las demos y se detallan en la guía.
 
-- [Demo integrada y XR](DEMO_GUIDE.md#demo-integrada-y-xr): propuesta de centro logístico con drones que combina patrones y algoritmos del proyecto.
+- [Demo integrada y XR](DEMO_GUIDE.md#demo-integrada-y-xr): centro de control con 12 mesas que reúne la IA, rutas, laberintos y logística multi-dron en una misma escena para PC y XR.
 
 ## Autoría y licencia
 

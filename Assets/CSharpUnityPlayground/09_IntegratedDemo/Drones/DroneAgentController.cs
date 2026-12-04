@@ -1,6 +1,7 @@
 // Copyright (c) 2026 Federico Garcia Barreiro
 // Licensed under the MIT License. See LICENSE file in the project root.
 
+using System;
 using System.Collections.Generic;
 using CSharpUnityPlayground.DesignPatterns;
 using CSharpUnityPlayground.IntegratedDemo.AI;
@@ -39,7 +40,9 @@ namespace CSharpUnityPlayground.IntegratedDemo.Drones
         [SerializeField] private Transform chargerStation;
         [SerializeField] private Transform defaultDropZone;
         [SerializeField] private BoardMazePathAdapter pathAdapter;
+
         public float MoveSpeed => moveSpeed;
+
         private IMovementStrategy _activePatternStrategy;
         private DroneControlMode _mode = DroneControlMode.LogisticsGoap;
         private int _currentCameraIndex;
@@ -48,6 +51,7 @@ namespace CSharpUnityPlayground.IntegratedDemo.Drones
         private float _patternElapsed;
         private bool _hasBox;
         private Transform _currentBoxTarget;
+        private Action<Transform> _onBoxDeliveredCallback;
         private readonly Queue<Vector3> _currentWaypoints = new Queue<Vector3>();
         private string _currentActionName = "Idle";
 
@@ -55,11 +59,17 @@ namespace CSharpUnityPlayground.IntegratedDemo.Drones
         public float BatteryPercent => batteryPercent;
         public bool IsLowBattery => batteryPercent <= lowBatteryThreshold;
         public bool HasBox => _hasBox;
+        public Transform CurrentBoxTarget => _currentBoxTarget;
         public string CurrentActionName => _currentActionName;
         public int CurrentCameraIndex => _currentCameraIndex;
 
+        private float CellStep => pathAdapter != null ? Mathf.Max(0.0001f, pathAdapter.EffectiveStep) : 1.0f;
+        private float ArrivalRadius => Mathf.Max(0.01f, CellStep * 0.65f);
+        private float WaypointRadius => Mathf.Max(0.005f, CellStep * 0.35f);
+
         private void Awake()
         {
+            if (pathAdapter == null) pathAdapter = FindAnyObjectByType<BoardMazePathAdapter>();
             _patternOrigin = transform.position;
             SetOnboardCamera(0);
         }
@@ -85,7 +95,7 @@ namespace CSharpUnityPlayground.IntegratedDemo.Drones
 
         public void SetIndependentSpeed(float speed)
         {
-            moveSpeed = Mathf.Max(0.2f, speed);
+            moveSpeed = Mathf.Max(0.02f, speed);
         }
 
         public void SetBatteryPercent(float value)
@@ -115,9 +125,10 @@ namespace CSharpUnityPlayground.IntegratedDemo.Drones
             ReplanLogistics();
         }
 
-        public void AssignBoxTask(Transform boxTransform, Transform dropZone = null)
+        public void AssignBoxTask(Transform boxTransform, Transform dropZone = null, Action<Transform> onBoxDelivered = null)
         {
             _currentBoxTarget = boxTransform;
+            _onBoxDeliveredCallback = onBoxDelivered;
             if (dropZone != null) defaultDropZone = dropZone;
             _mode = DroneControlMode.LogisticsGoap;
             ReplanLogistics();
@@ -127,13 +138,20 @@ namespace CSharpUnityPlayground.IntegratedDemo.Drones
         {
             _currentWaypoints.Clear();
 
+            if (_currentBoxTarget != null && !_hasBox && !_currentBoxTarget.gameObject.activeInHierarchy)
+            {
+                _currentBoxTarget = null;
+            }
+
+            float arrival = ArrivalRadius;
+
             var state = new Dictionary<DroneWorldFact, bool>
             {
                 { DroneWorldFact.BatteryHealthy, !IsLowBattery },
-                { DroneWorldFact.AtCharger, chargerStation != null && Vector3.Distance(transform.position, chargerStation.position) < 1.2f },
+                { DroneWorldFact.AtCharger, chargerStation != null && HorizontalDistance(transform.position, chargerStation.position) <= arrival },
                 { DroneWorldFact.HasBox, _hasBox },
-                { DroneWorldFact.AtBox, _currentBoxTarget != null && Vector3.Distance(transform.position, _currentBoxTarget.position) < 1.2f },
-                { DroneWorldFact.AtDropZone, defaultDropZone != null && Vector3.Distance(transform.position, defaultDropZone.position) < 1.2f },
+                { DroneWorldFact.AtBox, _currentBoxTarget != null && HorizontalDistance(transform.position, _currentBoxTarget.position) <= arrival },
+                { DroneWorldFact.AtDropZone, defaultDropZone != null && HorizontalDistance(transform.position, defaultDropZone.position) <= arrival },
                 { DroneWorldFact.BoxDelivered, false }
             };
 
@@ -194,7 +212,8 @@ namespace CSharpUnityPlayground.IntegratedDemo.Drones
         {
             if (deltaTime <= 0f) return;
 
-            float effectiveSpeed = moveSpeed * Mathf.Max(0.1f, globalSpeedMultiplier);
+            float stepScale = CellStep;
+            float effectiveSpeed = moveSpeed * stepScale * Mathf.Max(0.1f, globalSpeedMultiplier);
             Vector3 previousPos = transform.position;
 
             if (_mode == DroneControlMode.PatternStrategy && _activePatternStrategy != null)
@@ -202,14 +221,22 @@ namespace CSharpUnityPlayground.IntegratedDemo.Drones
                 _patternElapsed += deltaTime * Mathf.Max(0.1f, globalSpeedMultiplier);
                 Vector3 desiredPos = _activePatternStrategy.EvaluatePosition(_patternElapsed, _patternOrigin, transform.position.y);
                 Vector3 toDesired = desiredPos - transform.position;
-                Vector3 desiredVel = toDesired.sqrMagnitude > 0.001f
+                Vector3 desiredVel = toDesired.sqrMagnitude > 0.00001f
                     ? Vector3.ClampMagnitude(toDesired / Mathf.Max(0.01f, deltaTime), effectiveSpeed)
                     : Vector3.zero;
 
-                ApplySteeringAndMove(desiredVel, effectiveSpeed, deltaTime, obstacles);
+                ApplySteeringAndMove(desiredVel, effectiveSpeed, deltaTime, obstacles, stepScale);
             }
             else if (_mode == DroneControlMode.LogisticsGoap)
             {
+                if (!_hasBox && _currentBoxTarget != null && !_currentBoxTarget.gameObject.activeInHierarchy)
+                {
+                    _currentBoxTarget = null;
+                    _currentWaypoints.Clear();
+                    _currentActionName = "En Espera";
+                    return;
+                }
+
                 if (_currentWaypoints.Count == 0)
                 {
                     HandleArrivalOrRecharge(deltaTime);
@@ -220,7 +247,7 @@ namespace CSharpUnityPlayground.IntegratedDemo.Drones
                     Vector3 toWp = wp - transform.position;
                     toWp.y = 0f;
 
-                    if (toWp.magnitude <= 0.35f)
+                    if (toWp.magnitude <= WaypointRadius)
                     {
                         _currentWaypoints.Dequeue();
                         if (_currentWaypoints.Count == 0)
@@ -231,16 +258,16 @@ namespace CSharpUnityPlayground.IntegratedDemo.Drones
                     else
                     {
                         Vector3 desiredVel = toWp.normalized * effectiveSpeed;
-                        ApplySteeringAndMove(desiredVel, effectiveSpeed, deltaTime, obstacles);
+                        ApplySteeringAndMove(desiredVel, effectiveSpeed, deltaTime, obstacles, stepScale);
                     }
                 }
             }
 
-            float movedDist = Vector3.Distance(previousPos, transform.position);
-            if (movedDist > 0.0001f)
+            float movedCells = Vector3.Distance(previousPos, transform.position) / stepScale;
+            if (movedCells > 0.0001f)
             {
                 float loadFactor = _hasBox ? 1.35f : 1.0f;
-                batteryPercent = Mathf.Max(0f, batteryPercent - movedDist * batteryDrainPerMeter * loadFactor);
+                batteryPercent = Mathf.Max(0f, batteryPercent - movedCells * batteryDrainPerMeter * loadFactor);
 
                 if (batteryPercent <= lowBatteryThreshold && _currentActionName != "Ir a Recarga" && _currentActionName != "Recargar Batería")
                 {
@@ -253,6 +280,7 @@ namespace CSharpUnityPlayground.IntegratedDemo.Drones
         {
             _hasBox = false;
             _currentBoxTarget = null;
+            _onBoxDeliveredCallback = null;
             _currentWaypoints.Clear();
             _velocity = Vector3.zero;
             batteryPercent = 100f;
@@ -282,7 +310,9 @@ namespace CSharpUnityPlayground.IntegratedDemo.Drones
 
         private void HandleArrivalOrRecharge(float deltaTime)
         {
-            if (chargerStation != null && Vector3.Distance(transform.position, chargerStation.position) < 1.3f && batteryPercent < 99f)
+            float arrival = ArrivalRadius;
+
+            if (chargerStation != null && HorizontalDistance(transform.position, chargerStation.position) <= arrival && batteryPercent < 99f)
             {
                 _currentActionName = "Cargando...";
                 batteryPercent = Mathf.Min(100f, batteryPercent + batteryRechargePerSecond * deltaTime);
@@ -293,7 +323,7 @@ namespace CSharpUnityPlayground.IntegratedDemo.Drones
                 return;
             }
 
-            if (!_hasBox && _currentBoxTarget != null && Vector3.Distance(transform.position, _currentBoxTarget.position) < 1.3f)
+            if (!_hasBox && _currentBoxTarget != null && HorizontalDistance(transform.position, _currentBoxTarget.position) <= arrival)
             {
                 _hasBox = true;
                 _currentBoxTarget.gameObject.SetActive(false);
@@ -301,19 +331,35 @@ namespace CSharpUnityPlayground.IntegratedDemo.Drones
                 return;
             }
 
-            if (_hasBox && defaultDropZone != null && Vector3.Distance(transform.position, defaultDropZone.position) < 1.3f)
+            if (_hasBox && defaultDropZone != null && HorizontalDistance(transform.position, defaultDropZone.position) <= arrival)
             {
+                Transform deliveredBox = _currentBoxTarget;
                 _hasBox = false;
                 _currentBoxTarget = null;
+
+                Action<Transform> callback = _onBoxDeliveredCallback;
+                _onBoxDeliveredCallback = null;
+                callback?.Invoke(deliveredBox);
+
                 ReplanLogistics();
             }
         }
 
-        private void ApplySteeringAndMove(Vector3 desiredVel, float effectiveSpeed, float deltaTime, IList<CircularObstacle2D> obstacles)
+        private void ApplySteeringAndMove(
+            Vector3 desiredVel,
+            float effectiveSpeed,
+            float deltaTime,
+            IList<CircularObstacle2D> obstacles,
+            float stepScale)
         {
-            Vector3 seekForce = SteeringBehaviors.ComputeSeek(transform.position, _velocity, transform.position + desiredVel, effectiveSpeed, maxForce);
+            float scaledMaxForce = maxForce * stepScale;
+            float scaledLookAhead = lookAheadDistance * stepScale;
+            float scaledRadius = agentRadius * stepScale;
+
+            Vector3 seekForce = SteeringBehaviors.ComputeSeek(
+                transform.position, _velocity, transform.position + desiredVel, effectiveSpeed, scaledMaxForce);
             Vector3 avoidForce = ObstacleAvoidanceSteering.ComputeAvoidance(
-                transform.position, _velocity, obstacles, effectiveSpeed, maxForce, lookAheadDistance, agentRadius, out _);
+                transform.position, _velocity, obstacles, effectiveSpeed, scaledMaxForce, scaledLookAhead, scaledRadius, out _);
 
             _velocity += (seekForce + avoidForce) * deltaTime;
             _velocity.y = 0f;
@@ -321,11 +367,18 @@ namespace CSharpUnityPlayground.IntegratedDemo.Drones
 
             transform.position += _velocity * deltaTime;
 
-            if (_velocity.sqrMagnitude > 0.01f)
+            if (_velocity.sqrMagnitude > 0.00001f)
             {
                 Quaternion targetRot = Quaternion.LookRotation(_velocity.normalized, Vector3.up);
                 transform.rotation = Quaternion.Slerp(transform.rotation, targetRot, 10f * deltaTime);
             }
+        }
+
+        private static float HorizontalDistance(Vector3 a, Vector3 b)
+        {
+            float dx = a.x - b.x;
+            float dz = a.z - b.z;
+            return Mathf.Sqrt(dx * dx + dz * dz);
         }
     }
 }

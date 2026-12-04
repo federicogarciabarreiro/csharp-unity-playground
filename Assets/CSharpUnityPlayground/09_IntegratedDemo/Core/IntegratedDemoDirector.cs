@@ -23,6 +23,10 @@ namespace CSharpUnityPlayground.IntegratedDemo.Core
         [SerializeField] private GameObject obstaclePrefab;
         [SerializeField] private float obstacleRadius = 0.6f;
 
+        [Header("Pool de Objetos")]
+        [SerializeField][Min(0)] private int initialPoolSize = 8;
+        [SerializeField][Min(1)] private int maxPoolSize = 64;
+
         [Header("Ritmo y Parámetros Globales (Mesas 11 y 12)")]
         [SerializeField] private float ticksPerSecond = 30f;
         [SerializeField][Range(0.2f, 3.0f)] private float globalSpeedMultiplier = 1.0f;
@@ -32,6 +36,8 @@ namespace CSharpUnityPlayground.IntegratedDemo.Core
 
         private Transform _dropZone;
         private FixedTickRunner _tickRunner;
+        private readonly Queue<GameObject> _boxPool = new Queue<GameObject>();
+        private readonly Queue<GameObject> _obstaclePool = new Queue<GameObject>();
         private readonly PlaygroundEventBus _eventBus = new PlaygroundEventBus();
         private readonly List<Transform> _activeBoxes = new List<Transform>();
         private readonly List<GameObject> _activeObstacles = new List<GameObject>();
@@ -50,12 +56,16 @@ namespace CSharpUnityPlayground.IntegratedDemo.Core
 
         private void Awake()
         {
+            if (mazeAdapter == null) mazeAdapter = FindAnyObjectByType<BoardMazePathAdapter>();
             _tickRunner = new FixedTickRunner(ticksPerSecond);
 
             GameObject dropGo = new GameObject("DropZoneCenter");
             dropGo.transform.SetParent(Anchor, false);
             dropGo.transform.position = mazeAdapter != null ? mazeAdapter.GridCenterWorld : Anchor.position;
             _dropZone = dropGo.transform;
+
+            PrewarmPool(_boxPool, boxPrefab);
+            PrewarmPool(_obstaclePool, obstaclePrefab);
 
             for (int i = 0; i < drones.Count; i++)
             {
@@ -135,36 +145,53 @@ namespace CSharpUnityPlayground.IntegratedDemo.Core
 
         public void DispatchFleetParallel()
         {
-            int boxCursor = 0;
+            if (_activeBoxes.Count == 0) return;
+
+            var assignedBoxes = new HashSet<Transform>();
             for (int i = 0; i < drones.Count; i++)
             {
-                if (drones[i] == null || _activeBoxes.Count == 0) continue;
-
-                for (int attempts = 0; attempts < _activeBoxes.Count; attempts++)
+                if (drones[i] != null && drones[i].CurrentBoxTarget != null)
                 {
-                    Transform candidate = _activeBoxes[(boxCursor + attempts) % _activeBoxes.Count];
-                    if (candidate != null && candidate.gameObject.activeInHierarchy)
+                    assignedBoxes.Add(drones[i].CurrentBoxTarget);
+                }
+            }
+
+            for (int i = 0; i < drones.Count; i++)
+            {
+                if (drones[i] == null) continue;
+                if (drones[i].HasBox || (drones[i].CurrentBoxTarget != null && drones[i].CurrentBoxTarget.gameObject.activeInHierarchy))
+                {
+                    continue;
+                }
+
+                for (int b = 0; b < _activeBoxes.Count; b++)
+                {
+                    Transform candidate = _activeBoxes[b];
+                    if (candidate != null && candidate.gameObject.activeInHierarchy && !assignedBoxes.Contains(candidate))
                     {
-                        drones[i].AssignBoxTask(candidate, _dropZone);
-                        boxCursor++;
+                        assignedBoxes.Add(candidate);
+                        drones[i].AssignBoxTask(candidate, _dropZone, RecycleDeliveredBox);
                         break;
                     }
                 }
             }
+
             PublishSignal(BusSignalType.Pulse, "Mesa3_Flota", Color.cyan);
         }
 
         public void ApplyMovementPatternToAll(int patternIndex)
         {
+            float stepScale = EffectiveStep;
+
             for (int i = 0; i < drones.Count; i++)
             {
                 if (drones[i] == null) continue;
 
                 IMovementStrategy strategy = patternIndex switch
                 {
-                    1 => new CircularMovementStrategy(1.6f + i * 0.35f, 1.8f),
-                    2 => new ZigZagMovementStrategy(1.5f, 2.2f, 1.1f, 4.0f),
-                    0 => new LinearMovementStrategy(1.6f, 2.4f),
+                    1 => new CircularMovementStrategy((1.6f + i * 0.35f) * stepScale, 1.8f),
+                    2 => new ZigZagMovementStrategy(1.5f * stepScale, 2.2f, 1.1f * stepScale, 4.0f),
+                    0 => new LinearMovementStrategy(1.6f * stepScale, 2.4f),
                     _ => null
                 };
 
@@ -204,19 +231,35 @@ namespace CSharpUnityPlayground.IntegratedDemo.Core
 
         public void SpawnBox()
         {
-            if (boxPrefab == null || mazeAdapter == null) return;
+            if (mazeAdapter == null || boxPrefab == null) return;
+
             Vector3 worldPos = mazeAdapter.GetRandomGridWorldPosition();
-            GameObject go = Instantiate(boxPrefab, worldPos, Anchor.rotation, Anchor);
-            _activeBoxes.Add(go.transform);
+            GameObject go = AcquireFromPool(_boxPool, boxPrefab, worldPos, Anchor.rotation);
+            if (go == null) return;
+
+            go.transform.localScale = Vector3.one * EffectiveStep;
+            if (!_activeBoxes.Contains(go.transform))
+            {
+                _activeBoxes.Add(go.transform);
+            }
+
             DispatchFleetParallel();
         }
 
         public void SpawnObstacle()
         {
-            if (obstaclePrefab == null || mazeAdapter == null) return;
+            if (mazeAdapter == null || obstaclePrefab == null) return;
+
             Vector3 worldPos = mazeAdapter.GetRandomGridWorldPosition();
-            GameObject go = Instantiate(obstaclePrefab, worldPos, Anchor.rotation, Anchor);
-            _activeObstacles.Add(go);
+            GameObject go = AcquireFromPool(_obstaclePool, obstaclePrefab, worldPos, Anchor.rotation);
+            if (go == null) return;
+
+            go.transform.localScale = Vector3.one * EffectiveStep;
+            if (!_activeObstacles.Contains(go))
+            {
+                _activeObstacles.Add(go);
+            }
+
             ReplanAllDrones();
         }
 
@@ -264,13 +307,15 @@ namespace CSharpUnityPlayground.IntegratedDemo.Core
 
             for (int i = 0; i < _activeBoxes.Count; i++)
             {
-                if (_activeBoxes[i] != null) Destroy(_activeBoxes[i].gameObject);
+                Transform box = _activeBoxes[i];
+                if (box != null) ReleaseToPool(_boxPool, box.gameObject);
             }
             _activeBoxes.Clear();
 
             for (int i = 0; i < _activeObstacles.Count; i++)
             {
-                if (_activeObstacles[i] != null) Destroy(_activeObstacles[i]);
+                GameObject obs = _activeObstacles[i];
+                if (obs != null) ReleaseToPool(_obstaclePool, obs);
             }
             _activeObstacles.Clear();
 
@@ -295,6 +340,65 @@ namespace CSharpUnityPlayground.IntegratedDemo.Core
             PublishSignal(BusSignalType.Pulse, "Mesa12_Reset", Color.green);
         }
 
+        private void PrewarmPool(Queue<GameObject> pool, GameObject prefab)
+        {
+            if (prefab == null || initialPoolSize <= 0) return;
+            int count = Mathf.Min(initialPoolSize, maxPoolSize);
+            for (int i = 0; i < count; i++)
+            {
+                GameObject go = Instantiate(prefab, Anchor);
+                go.SetActive(false);
+                pool.Enqueue(go);
+            }
+        }
+
+        private GameObject AcquireFromPool(Queue<GameObject> pool, GameObject prefab, Vector3 position, Quaternion rotation)
+        {
+            GameObject go = null;
+            while (pool.Count > 0 && go == null)
+            {
+                go = pool.Dequeue();
+            }
+
+            if (go == null)
+            {
+                go = Instantiate(prefab, position, rotation, Anchor);
+            }
+            else
+            {
+                go.transform.SetParent(Anchor, false);
+                go.transform.SetPositionAndRotation(position, rotation);
+            }
+
+            go.SetActive(true);
+            return go;
+        }
+
+        private void ReleaseToPool(Queue<GameObject> pool, GameObject obj)
+        {
+            if (obj == null) return;
+            obj.SetActive(false);
+            obj.transform.SetParent(Anchor, false);
+
+            if (pool.Count < maxPoolSize)
+            {
+                pool.Enqueue(obj);
+            }
+            else
+            {
+                Destroy(obj);
+            }
+        }
+
+        private void RecycleDeliveredBox(Transform deliveredBox)
+        {
+            if (deliveredBox == null) return;
+
+            _activeBoxes.Remove(deliveredBox);
+            ReleaseToPool(_boxPool, deliveredBox.gameObject);
+            DispatchFleetParallel();
+        }
+
         private void ReplanAllDrones()
         {
             for (int i = 0; i < drones.Count; i++)
@@ -312,14 +416,15 @@ namespace CSharpUnityPlayground.IntegratedDemo.Core
             if (mazeAdapter == null) return;
 
             Transform anchor = mazeAdapter.CenterAnchor;
-            float invStep = 1f / EffectiveStep;
+            float step = EffectiveStep;
+            float invStep = 1f / step;
 
             for (int i = 0; i < _activeObstacles.Count; i++)
             {
                 if (_activeObstacles[i] != null && _activeObstacles[i].activeInHierarchy)
                 {
                     Vector3 relLocal = anchor.InverseTransformPoint(_activeObstacles[i].transform.position) * invStep;
-                    _obstacleBuffer.Add(new CircularObstacle2D(relLocal, obstacleRadius));
+                    _obstacleBuffer.Add(new CircularObstacle2D(relLocal, obstacleRadius * step));
                 }
             }
         }

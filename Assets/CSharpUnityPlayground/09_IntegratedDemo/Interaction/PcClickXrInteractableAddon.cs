@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Federico Garcia Barreiro
+// Licensed under the MIT License. See LICENSE file in the project root.
+
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.XR.Interaction.Toolkit;

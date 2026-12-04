@@ -6,7 +6,7 @@ using UnityEngine.XR.Management;
 
 namespace CSharpUnityPlayground.IntegratedDemo.Navigation
 {
-    public sealed class PanopticCommandHubOnGui : MonoBehaviour
+    public sealed class CameraHubOnGui : MonoBehaviour
     {
         [Header("12 Cámaras de mesas en anillo (Izquierda <-> Derecha)")]
         [SerializeField] private List<CinemachineCamera> ringCameras = new();

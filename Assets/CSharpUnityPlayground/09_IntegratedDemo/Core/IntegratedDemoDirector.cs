@@ -19,9 +19,6 @@ namespace CSharpUnityPlayground.IntegratedDemo.Core
 
         [Header("Tablero, Laberinto y Logística")]
         [SerializeField] private BoardMazePathAdapter mazeAdapter;
-        [SerializeField] private Transform dropZone;
-        [SerializeField] private Transform spawnBoundsMin;
-        [SerializeField] private Transform spawnBoundsMax;
         [SerializeField] private GameObject boxPrefab;
         [SerializeField] private GameObject obstaclePrefab;
         [SerializeField] private float obstacleRadius = 0.6f;
@@ -33,6 +30,7 @@ namespace CSharpUnityPlayground.IntegratedDemo.Core
         [SerializeField] private bool autoSpawnEnabled = false;
         [SerializeField] private bool isPaused = false;
 
+        private Transform _dropZone;
         private FixedTickRunner _tickRunner;
         private readonly PlaygroundEventBus _eventBus = new PlaygroundEventBus();
         private readonly List<Transform> _activeBoxes = new List<Transform>();
@@ -41,19 +39,23 @@ namespace CSharpUnityPlayground.IntegratedDemo.Core
         private readonly List<Vector3> _initialDronePositions = new List<Vector3>();
         private readonly List<Vector3> _initialRivalPositions = new List<Vector3>();
 
-        public float GlobalSpeedMultiplier => globalSpeedMultiplier;
-        public float AutoSpawnInterval => autoSpawnInterval;
-        public bool AutoSpawnEnabled => autoSpawnEnabled;
-
         private float _spawnTimer;
         private int _seedCounter = 100;
 
         public PlaygroundEventBus EventBus => _eventBus;
         public bool IsPaused => isPaused;
 
+        private Transform Anchor => mazeAdapter != null ? mazeAdapter.CenterAnchor : transform;
+        private float EffectiveStep => mazeAdapter != null ? mazeAdapter.EffectiveStep : 1.0f;
+
         private void Awake()
         {
             _tickRunner = new FixedTickRunner(ticksPerSecond);
+
+            GameObject dropGo = new GameObject("DropZoneCenter");
+            dropGo.transform.SetParent(Anchor, false);
+            dropGo.transform.position = mazeAdapter != null ? mazeAdapter.GridCenterWorld : Anchor.position;
+            _dropZone = dropGo.transform;
 
             for (int i = 0; i < drones.Count; i++)
             {
@@ -68,6 +70,11 @@ namespace CSharpUnityPlayground.IntegratedDemo.Core
 
         private void Update()
         {
+            if (_dropZone != null && mazeAdapter != null)
+            {
+                _dropZone.position = mazeAdapter.GridCenterWorld;
+            }
+
             if (isPaused || _tickRunner == null) return;
 
             _tickRunner.Advance(Time.deltaTime, (tick, dt) =>
@@ -100,14 +107,11 @@ namespace CSharpUnityPlayground.IntegratedDemo.Core
 
             for (int i = 0; i < rivalDrones.Count; i++)
             {
-                if (rivalDrones[i] != null)
+                if (rivalDrones[i] != null && rivalDrones[i].gameObject.activeInHierarchy)
                 {
-                    if (rivalDrones[i].gameObject.activeInHierarchy)
-                    {
-                        Transform closestBox = FindClosestActiveBox(rivalDrones[i].transform.position);
-                        rivalDrones[i].SetTarget(closestBox);
-                        rivalDrones[i].TickRival(dt, globalSpeedMultiplier);
-                    }
+                    Transform closestBox = FindClosestActiveBox(rivalDrones[i].transform.position);
+                    rivalDrones[i].SetTarget(closestBox);
+                    rivalDrones[i].TickRival(dt, globalSpeedMultiplier);
                 }
             }
         }
@@ -141,7 +145,7 @@ namespace CSharpUnityPlayground.IntegratedDemo.Core
                     Transform candidate = _activeBoxes[(boxCursor + attempts) % _activeBoxes.Count];
                     if (candidate != null && candidate.gameObject.activeInHierarchy)
                     {
-                        drones[i].AssignBoxTask(candidate, dropZone);
+                        drones[i].AssignBoxTask(candidate, _dropZone);
                         boxCursor++;
                         break;
                     }
@@ -200,18 +204,18 @@ namespace CSharpUnityPlayground.IntegratedDemo.Core
 
         public void SpawnBox()
         {
-            if (boxPrefab == null) return;
-            Vector3 pos = GetRandomBoardPosition(0.35f);
-            GameObject go = Instantiate(boxPrefab, pos, Quaternion.identity);
+            if (boxPrefab == null || mazeAdapter == null) return;
+            Vector3 worldPos = mazeAdapter.GetRandomGridWorldPosition();
+            GameObject go = Instantiate(boxPrefab, worldPos, Anchor.rotation, Anchor);
             _activeBoxes.Add(go.transform);
             DispatchFleetParallel();
         }
 
         public void SpawnObstacle()
         {
-            if (obstaclePrefab == null) return;
-            Vector3 pos = GetRandomBoardPosition(obstacleRadius * 0.5f);
-            GameObject go = Instantiate(obstaclePrefab, pos, Quaternion.identity);
+            if (obstaclePrefab == null || mazeAdapter == null) return;
+            Vector3 worldPos = mazeAdapter.GetRandomGridWorldPosition();
+            GameObject go = Instantiate(obstaclePrefab, worldPos, Anchor.rotation, Anchor);
             _activeObstacles.Add(go);
             ReplanAllDrones();
         }
@@ -305,24 +309,34 @@ namespace CSharpUnityPlayground.IntegratedDemo.Core
         private void RebuildObstacleBuffer()
         {
             _obstacleBuffer.Clear();
+            if (mazeAdapter == null) return;
+
+            Transform anchor = mazeAdapter.CenterAnchor;
+            float invStep = 1f / EffectiveStep;
+
             for (int i = 0; i < _activeObstacles.Count; i++)
             {
                 if (_activeObstacles[i] != null && _activeObstacles[i].activeInHierarchy)
                 {
-                    _obstacleBuffer.Add(new CircularObstacle2D(_activeObstacles[i].transform.position, obstacleRadius));
+                    Vector3 relLocal = anchor.InverseTransformPoint(_activeObstacles[i].transform.position) * invStep;
+                    _obstacleBuffer.Add(new CircularObstacle2D(relLocal, obstacleRadius));
                 }
             }
         }
 
-        private Transform FindClosestActiveBox(Vector3 fromPos)
+        private Transform FindClosestActiveBox(Vector3 fromWorldPos)
         {
+            Transform anchor = Anchor;
+            Vector3 fromLocal = anchor.InverseTransformPoint(fromWorldPos);
             Transform best = null;
             float bestDistSqr = float.MaxValue;
+
             for (int i = 0; i < _activeBoxes.Count; i++)
             {
                 Transform b = _activeBoxes[i];
                 if (b == null || !b.gameObject.activeInHierarchy) continue;
-                float dSqr = (b.position - fromPos).sqrMagnitude;
+                Vector3 bLocal = anchor.InverseTransformPoint(b.position);
+                float dSqr = (bLocal - fromLocal).sqrMagnitude;
                 if (dSqr < bestDistSqr)
                 {
                     bestDistSqr = dSqr;
@@ -330,17 +344,6 @@ namespace CSharpUnityPlayground.IntegratedDemo.Core
                 }
             }
             return best;
-        }
-
-        private Vector3 GetRandomBoardPosition(float y)
-        {
-            if (spawnBoundsMin != null && spawnBoundsMax != null)
-            {
-                float x = Random.Range(spawnBoundsMin.position.x, spawnBoundsMax.position.x);
-                float z = Random.Range(spawnBoundsMin.position.z, spawnBoundsMax.position.z);
-                return new Vector3(x, y, z);
-            }
-            return new Vector3(Random.Range(-4f, 4f), y, Random.Range(-4f, 4f));
         }
 
         private void PublishSignal(BusSignalType type, string source, Color color)

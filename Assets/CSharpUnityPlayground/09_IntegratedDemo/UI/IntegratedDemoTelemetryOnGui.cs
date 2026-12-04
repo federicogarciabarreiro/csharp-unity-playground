@@ -45,12 +45,12 @@ namespace CSharpUnityPlayground.IntegratedDemo.UI
 
             if (director != null)
             {
-                GUILayout.Label($"Estado: {(director.IsPaused ? "PAUSADO" : "ACTIVO")} | Eventos Bus: {director.EventBus.PublishedCount}");
+                GUILayout.Label($"Estado: {(director.IsPaused ? "PAUSADO" : "ACTIVO")}");
             }
 
             if (mazeAdapter != null)
             {
-                GUILayout.Label($"Ruta: {mazeAdapter.ActiveAlgorithm} | Visitados: {mazeAdapter.LastVisitedCount} | Coste: {mazeAdapter.LastTotalCost:0.0}");
+                GUILayout.Label($"Ruta: {mazeAdapter.ActiveAlgorithm} | Semilla: #{mazeAdapter.CurrentSeed}");
             }
 
             GUILayout.Space(6);

@@ -18,7 +18,9 @@ Está montado en Unity 6000.3.10f1. En la [guía de demos](DEMO_GUIDE.md) resumo
 
 Las [herramientas auxiliares](DEMO_GUIDE.md#herramientas-auxiliares) van aparte de las demos y se detallan en la guía.
 
-- [Demo integrada y XR](DEMO_GUIDE.md#demo-integrada-y-xr): centro de control con 12 mesas que reúne la IA, rutas, laberintos y logística multi-dron en una misma escena para PC y XR.
+### Demo integrada
+
+- [Centro de control y logística autónoma](DEMO_GUIDE.md#demo-integrada-y-xr): simulación operativa (`09_IntegratedDemo`) donde una flota de drones recoge y entrega cajas sobre un tablero dinámico mientras resuelve laberintos, calcula rutas (Dijkstra/A*), replanifica ante bloqueos con GOAP, gestiona su batería y evita drones rivales. Todo se controla desde 12 mesas desacopladas que comparten los mismos botones y palancas entre PC (HUD + Cinemachine) y OpenXR activado bajo demanda.
 
 ## Autoría y licencia
 

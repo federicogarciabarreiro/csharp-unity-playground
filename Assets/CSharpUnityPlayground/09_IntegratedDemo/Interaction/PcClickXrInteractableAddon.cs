@@ -12,36 +12,56 @@ namespace CSharpUnityPlayground.IntegratedDemo.Interaction
     [RequireComponent(typeof(XRSimpleInteractable))]
     public sealed class PcClickXrInteractableAddon : MonoBehaviour
     {
-        [SerializeField] private Camera pcCamera;
+        [Header("Cámara y Raycast")]
+        [SerializeField] private Camera targetCamera;
         [SerializeField] private float maxRayDistance = 200f;
         [SerializeField] private bool triggerActivateAsWell = true;
+
+        [Header("Punto de Mira Centrado (Gaze / Retícula XR)")]
+        [SerializeField] private bool useCenterReticleWhenCursorLocked = true;
+        [SerializeField] private InputActionProperty reticleConfirmAction;
 
         private XRSimpleInteractable _interactable;
 
         private void Awake()
         {
             _interactable = GetComponent<XRSimpleInteractable>();
-            if (pcCamera == null)
+            if (targetCamera == null)
             {
-                pcCamera = Camera.main;
+                targetCamera = Camera.main;
+            }
+        }
+
+        private void OnEnable()
+        {
+            if (reticleConfirmAction.action != null)
+            {
+                reticleConfirmAction.action.Enable();
             }
         }
 
         private void Update()
         {
-            Mouse mouse = Mouse.current;
-            if (mouse == null || !mouse.leftButton.wasPressedThisFrame)
+            bool mouseTriggered = Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
+            bool actionTriggered = reticleConfirmAction.action != null && reticleConfirmAction.action.WasPressedThisFrame();
+
+            if (!mouseTriggered && !actionTriggered)
             {
                 return;
             }
 
-            Camera cam = pcCamera != null ? pcCamera : Camera.main;
+            Camera cam = targetCamera != null && targetCamera.isActiveAndEnabled ? targetCamera : Camera.main;
             if (cam == null)
             {
                 return;
             }
 
-            Ray ray = cam.ScreenPointToRay(mouse.position.ReadValue());
+            bool useCenter = actionTriggered || (useCenterReticleWhenCursorLocked && Cursor.lockState == CursorLockMode.Locked);
+            Vector2 screenPoint = useCenter
+                ? new Vector2(cam.pixelWidth * 0.5f, cam.pixelHeight * 0.5f)
+                : (Mouse.current != null ? Mouse.current.position.ReadValue() : new Vector2(cam.pixelWidth * 0.5f, cam.pixelHeight * 0.5f));
+
+            Ray ray = cam.ScreenPointToRay(screenPoint);
             if (!Physics.Raycast(ray, out RaycastHit hit, maxRayDistance))
             {
                 return;

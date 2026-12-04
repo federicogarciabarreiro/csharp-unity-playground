@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6018646866468180015}
   - component: {fileID: 2408719320754322963}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: CameraD1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -71,7 +71,7 @@ Camera:
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 64
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 8400000, guid: 56a341ff5e167c54bb0b015fa880ff81, type: 2}
   m_TargetDisplay: 0
@@ -93,7 +93,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8426032435142549939}
   - component: {fileID: 4702242697628972477}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: CameraD2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -154,7 +154,7 @@ Camera:
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 64
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 8400000, guid: f9c465f38e31c324c80134cfbc19da6f, type: 2}
   m_TargetDisplay: 0
@@ -177,7 +177,7 @@ GameObject:
   - component: {fileID: 251073249718830307}
   - component: {fileID: 4864634313790402687}
   - component: {fileID: 3994135883652997246}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Geo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -267,7 +267,7 @@ GameObject:
   - component: {fileID: 6685652973735081135}
   - component: {fileID: 772858312728268125}
   - component: {fileID: 8798551298257980969}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Geo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -356,7 +356,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5494090862791368224}
   - component: {fileID: 4071407005084199928}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: CameraD3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -417,7 +417,7 @@ Camera:
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 64
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 8400000, guid: 4705617a1952fdd4ab308fd6f304d60e, type: 2}
   m_TargetDisplay: 0
@@ -441,7 +441,7 @@ GameObject:
   - component: {fileID: 8231211937124761634}
   - component: {fileID: 1521857466133723188}
   - component: {fileID: 5155631848315198074}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Drone
   m_TagString: Untagged
   m_Icon: {fileID: 0}

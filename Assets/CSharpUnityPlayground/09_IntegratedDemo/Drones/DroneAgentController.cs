@@ -39,7 +39,7 @@ namespace CSharpUnityPlayground.IntegratedDemo.Drones
         [SerializeField] private Transform chargerStation;
         [SerializeField] private Transform defaultDropZone;
         [SerializeField] private BoardMazePathAdapter pathAdapter;
-
+        public float MoveSpeed => moveSpeed;
         private IMovementStrategy _activePatternStrategy;
         private DroneControlMode _mode = DroneControlMode.LogisticsGoap;
         private int _currentCameraIndex;

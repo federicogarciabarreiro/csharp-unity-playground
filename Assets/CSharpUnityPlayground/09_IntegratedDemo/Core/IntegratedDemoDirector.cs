@@ -40,6 +40,11 @@ namespace CSharpUnityPlayground.IntegratedDemo.Core
         private readonly List<CircularObstacle2D> _obstacleBuffer = new List<CircularObstacle2D>();
         private readonly List<Vector3> _initialDronePositions = new List<Vector3>();
         private readonly List<Vector3> _initialRivalPositions = new List<Vector3>();
+
+        public float GlobalSpeedMultiplier => globalSpeedMultiplier;
+        public float AutoSpawnInterval => autoSpawnInterval;
+        public bool AutoSpawnEnabled => autoSpawnEnabled;
+
         private float _spawnTimer;
         private int _seedCounter = 100;
 

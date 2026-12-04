@@ -322,7 +322,7 @@ Piezas pequeñas pensadas para reutilizar en escenas o prototipos sin rehacer la
 
 ## Demo integrada y XR
 
-### Centro de control e IA multi-dron (`09_IntegratedDemo`)
+### Centro de control y logística autónoma (`09_IntegratedDemo`)
 
 - **Qué pasa:** Tener decenas de ejemplos sueltos muestra cada pieza por separado, pero cuesta comprobar cómo conviven cuando varios sistemas actúan a la vez o cambiar entre escritorio y visor XR sin duplicar escenas ni controles.
 - **Qué aporta:** Reúne los módulos principales del proyecto en un centro de control circular con **12 mesas** alrededor de un tablero operativo donde trabajan drones en tiempo real. Cada mesa envía comandos o parámetros a través de una API limpia, manteniendo la lógica de simulación separada de los botones, palancas y cámaras.

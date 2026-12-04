@@ -294,6 +294,27 @@ PrefabInstance:
       propertyPath: m_SizeDelta.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4439855646469445164, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4439855646469445164, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 433069548}
+    - target: {fileID: 4439855646469445164, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: SpawnObstacle
+      objectReference: {fileID: 0}
+    - target: {fileID: 4439855646469445164, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: CSharpUnityPlayground.IntegratedDemo.Interaction.DeskControlBinding,
+        Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 4439855646469445164, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_FloatArgument
+      value: -0.2
+      objectReference: {fileID: 0}
     - target: {fileID: 4464733616139087301, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -370,10 +391,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2321769455602294809, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
-      propertyPath: m_Name
-      value: DeskSimpleHub (7)
-      objectReference: {fileID: 0}
     - target: {fileID: 7197820976593606982, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
       propertyPath: m_SizeDelta.y
       value: 0
@@ -401,6 +418,27 @@ PrefabInstance:
     - target: {fileID: 7226559346810888685, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7311761985019169601, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7311761985019169601, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 433069548}
+    - target: {fileID: 7311761985019169601, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: SpawnBox
+      objectReference: {fileID: 0}
+    - target: {fileID: 7311761985019169601, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: CSharpUnityPlayground.IntegratedDemo.Interaction.DeskControlBinding,
+        Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 7311761985019169601, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_FloatArgument
+      value: -0.2
       objectReference: {fileID: 0}
     - target: {fileID: 7336823857474100357, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
       propertyPath: m_AnchorMax.y
@@ -984,6 +1022,27 @@ PrefabInstance:
       propertyPath: m_Text
       value: Forzar Imprevisto
       objectReference: {fileID: 0}
+    - target: {fileID: 1772901129380550674, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1772901129380550674, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 433069548}
+    - target: {fileID: 1772901129380550674, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: TriggerGoapContingency
+      objectReference: {fileID: 0}
+    - target: {fileID: 1772901129380550674, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: CSharpUnityPlayground.IntegratedDemo.Interaction.DeskControlBinding,
+        Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 1772901129380550674, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_FloatArgument
+      value: -0.2
+      objectReference: {fileID: 0}
     - target: {fileID: 2066814102956862180, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -1130,10 +1189,6 @@ PrefabInstance:
     - target: {fileID: 6312831024819933232, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2321769455602294809, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
-      propertyPath: m_Name
-      value: DeskSimpleHub (6)
       objectReference: {fileID: 0}
     - target: {fileID: 7197820976593606982, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
       propertyPath: m_SizeDelta.y
@@ -1826,6 +1881,27 @@ PrefabInstance:
       propertyPath: m_SizeDelta.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3914518769181364564, guid: e73ec9de8d01c1649958001410a68e55, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 3914518769181364564, guid: e73ec9de8d01c1649958001410a68e55, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 433069548}
+    - target: {fileID: 3914518769181364564, guid: e73ec9de8d01c1649958001410a68e55, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: StepSpeedDrone2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3914518769181364564, guid: e73ec9de8d01c1649958001410a68e55, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: CSharpUnityPlayground.IntegratedDemo.Interaction.DeskControlBinding,
+        Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 3914518769181364564, guid: e73ec9de8d01c1649958001410a68e55, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_FloatArgument
+      value: -0.2
+      objectReference: {fileID: 0}
     - target: {fileID: 3941226848874647207, guid: e73ec9de8d01c1649958001410a68e55, type: 3}
       propertyPath: m_Text
       value: "Bater\xEDa Baja / Test"
@@ -1970,6 +2046,27 @@ PrefabInstance:
       propertyPath: m_Texture
       value: 
       objectReference: {fileID: 8400000, guid: f532922f98cf3fe4683cccba5a046449, type: 2}
+    - target: {fileID: 5454192243835372039, guid: e73ec9de8d01c1649958001410a68e55, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454192243835372039, guid: e73ec9de8d01c1649958001410a68e55, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 433069548}
+    - target: {fileID: 5454192243835372039, guid: e73ec9de8d01c1649958001410a68e55, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: StepSpeedDrone2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454192243835372039, guid: e73ec9de8d01c1649958001410a68e55, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: CSharpUnityPlayground.IntegratedDemo.Interaction.DeskControlBinding,
+        Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454192243835372039, guid: e73ec9de8d01c1649958001410a68e55, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_FloatArgument
+      value: 0.2
+      objectReference: {fileID: 0}
     - target: {fileID: 5730125345070297329, guid: e73ec9de8d01c1649958001410a68e55, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -2129,6 +2226,27 @@ PrefabInstance:
       propertyPath: m_Texture
       value: 
       objectReference: {fileID: 8400000, guid: 1e0d2a5ce5192d444a5b7cfa00225001, type: 2}
+    - target: {fileID: 7977629701796564025, guid: e73ec9de8d01c1649958001410a68e55, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7977629701796564025, guid: e73ec9de8d01c1649958001410a68e55, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 433069548}
+    - target: {fileID: 7977629701796564025, guid: e73ec9de8d01c1649958001410a68e55, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: ForceLowBatteryDrone2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7977629701796564025, guid: e73ec9de8d01c1649958001410a68e55, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: CSharpUnityPlayground.IntegratedDemo.Interaction.DeskControlBinding,
+        Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 7977629701796564025, guid: e73ec9de8d01c1649958001410a68e55, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_FloatArgument
+      value: -0.2
+      objectReference: {fileID: 0}
     - target: {fileID: 7988920973000013776, guid: e73ec9de8d01c1649958001410a68e55, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -2268,17 +2386,25 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5419331889293473514, guid: 76f3439a0ae796e4b81bee3f91f888ee, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 433069548}
+    - target: {fileID: 5419331889293473514, guid: 76f3439a0ae796e4b81bee3f91f888ee, type: 3}
       propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 5419331889293473514, guid: 76f3439a0ae796e4b81bee3f91f888ee, type: 3}
       propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: IncrementText
+      value: ReturnToGoap
       objectReference: {fileID: 0}
     - target: {fileID: 5419331889293473514, guid: 76f3439a0ae796e4b81bee3f91f888ee, type: 3}
       propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: UnityEngine.XR.Interaction.Toolkit.Samples.StarterAssets.IncrementUIText,
-        Unity.XR.Interaction.Toolkit.Samples.StarterAssets
+      value: CSharpUnityPlayground.IntegratedDemo.Interaction.DeskControlBinding,
+        Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 5419331889293473514, guid: 76f3439a0ae796e4b81bee3f91f888ee, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_FloatArgument
+      value: -0.2
       objectReference: {fileID: 0}
     - target: {fileID: 5419331889293473514, guid: 76f3439a0ae796e4b81bee3f91f888ee, type: 3}
       propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
@@ -2852,6 +2978,27 @@ PrefabInstance:
       propertyPath: m_Text
       value: Nuevo Laberinto
       objectReference: {fileID: 0}
+    - target: {fileID: 1772901129380550674, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1772901129380550674, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 433069548}
+    - target: {fileID: 1772901129380550674, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: RegenerateMaze
+      objectReference: {fileID: 0}
+    - target: {fileID: 1772901129380550674, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: CSharpUnityPlayground.IntegratedDemo.Interaction.DeskControlBinding,
+        Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 1772901129380550674, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_FloatArgument
+      value: -0.2
+      objectReference: {fileID: 0}
     - target: {fileID: 2066814102956862180, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -2997,10 +3144,6 @@ PrefabInstance:
     - target: {fileID: 6312831024819933232, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2321769455602294809, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
-      propertyPath: m_Name
-      value: DeskSimpleHub (4)
       objectReference: {fileID: 0}
     - target: {fileID: 7197820976593606982, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
       propertyPath: m_SizeDelta.y
@@ -3202,6 +3345,27 @@ PrefabInstance:
       propertyPath: m_Text
       value: Alternar A* / Dijkstra
       objectReference: {fileID: 0}
+    - target: {fileID: 1772901129380550674, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1772901129380550674, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 433069548}
+    - target: {fileID: 1772901129380550674, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: TogglePathfinder
+      objectReference: {fileID: 0}
+    - target: {fileID: 1772901129380550674, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: CSharpUnityPlayground.IntegratedDemo.Interaction.DeskControlBinding,
+        Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 1772901129380550674, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_FloatArgument
+      value: -0.2
+      objectReference: {fileID: 0}
     - target: {fileID: 2066814102956862180, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -3347,10 +3511,6 @@ PrefabInstance:
     - target: {fileID: 6312831024819933232, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2321769455602294809, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
-      propertyPath: m_Name
-      value: DeskSimpleHub (5)
       objectReference: {fileID: 0}
     - target: {fileID: 7197820976593606982, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
       propertyPath: m_SizeDelta.y
@@ -3629,6 +3789,27 @@ PrefabInstance:
       propertyPath: m_SizeDelta.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4439855646469445164, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4439855646469445164, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 433069548}
+    - target: {fileID: 4439855646469445164, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: ResetSimulation
+      objectReference: {fileID: 0}
+    - target: {fileID: 4439855646469445164, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: CSharpUnityPlayground.IntegratedDemo.Interaction.DeskControlBinding,
+        Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 4439855646469445164, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_FloatArgument
+      value: -0.2
+      objectReference: {fileID: 0}
     - target: {fileID: 4464733616139087301, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -3705,10 +3886,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2321769455602294809, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
-      propertyPath: m_Name
-      value: DeskSimpleHub (11)
-      objectReference: {fileID: 0}
     - target: {fileID: 7197820976593606982, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
       propertyPath: m_SizeDelta.y
       value: 0
@@ -3736,6 +3913,27 @@ PrefabInstance:
     - target: {fileID: 7226559346810888685, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7311761985019169601, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7311761985019169601, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 433069548}
+    - target: {fileID: 7311761985019169601, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: TogglePause
+      objectReference: {fileID: 0}
+    - target: {fileID: 7311761985019169601, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: CSharpUnityPlayground.IntegratedDemo.Interaction.DeskControlBinding,
+        Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 7311761985019169601, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_FloatArgument
+      value: -0.2
       objectReference: {fileID: 0}
     - target: {fileID: 7336823857474100357, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
       propertyPath: m_AnchorMax.y
@@ -4356,6 +4554,27 @@ PrefabInstance:
       propertyPath: m_SizeDelta.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3914518769181364564, guid: e73ec9de8d01c1649958001410a68e55, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 3914518769181364564, guid: e73ec9de8d01c1649958001410a68e55, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 433069548}
+    - target: {fileID: 3914518769181364564, guid: e73ec9de8d01c1649958001410a68e55, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: StepSpeedDrone1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3914518769181364564, guid: e73ec9de8d01c1649958001410a68e55, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: CSharpUnityPlayground.IntegratedDemo.Interaction.DeskControlBinding,
+        Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 3914518769181364564, guid: e73ec9de8d01c1649958001410a68e55, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_FloatArgument
+      value: -0.2
+      objectReference: {fileID: 0}
     - target: {fileID: 3941226848874647207, guid: e73ec9de8d01c1649958001410a68e55, type: 3}
       propertyPath: m_Text
       value: "Bater\xEDa Baja / Test"
@@ -4495,6 +4714,27 @@ PrefabInstance:
     - target: {fileID: 5314842496771340042, guid: e73ec9de8d01c1649958001410a68e55, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454192243835372039, guid: e73ec9de8d01c1649958001410a68e55, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454192243835372039, guid: e73ec9de8d01c1649958001410a68e55, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 433069548}
+    - target: {fileID: 5454192243835372039, guid: e73ec9de8d01c1649958001410a68e55, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: StepSpeedDrone1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454192243835372039, guid: e73ec9de8d01c1649958001410a68e55, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: CSharpUnityPlayground.IntegratedDemo.Interaction.DeskControlBinding,
+        Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454192243835372039, guid: e73ec9de8d01c1649958001410a68e55, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_FloatArgument
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 5593319271359269665, guid: e73ec9de8d01c1649958001410a68e55, type: 3}
       propertyPath: Priority.m_Value
@@ -4648,8 +4888,25 @@ PrefabInstance:
       value: -0.000000099651515
       objectReference: {fileID: 0}
     - target: {fileID: 7977629701796564025, guid: e73ec9de8d01c1649958001410a68e55, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7977629701796564025, guid: e73ec9de8d01c1649958001410a68e55, type: 3}
       propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
+      objectReference: {fileID: 433069548}
+    - target: {fileID: 7977629701796564025, guid: e73ec9de8d01c1649958001410a68e55, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: ForceLowBatteryDrone1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7977629701796564025, guid: e73ec9de8d01c1649958001410a68e55, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: CSharpUnityPlayground.IntegratedDemo.Interaction.DeskControlBinding,
+        Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 7977629701796564025, guid: e73ec9de8d01c1649958001410a68e55, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_FloatArgument
+      value: -0.2
       objectReference: {fileID: 0}
     - target: {fileID: 7988920973000013776, guid: e73ec9de8d01c1649958001410a68e55, type: 3}
       propertyPath: m_AnchorMax.y
@@ -4808,6 +5065,27 @@ PrefabInstance:
       propertyPath: m_Name
       value: MiddleLeftButton
       objectReference: {fileID: 0}
+    - target: {fileID: 1772901129380550674, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1772901129380550674, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 433069548}
+    - target: {fileID: 1772901129380550674, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: SetPatternCircular
+      objectReference: {fileID: 0}
+    - target: {fileID: 1772901129380550674, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: CSharpUnityPlayground.IntegratedDemo.Interaction.DeskControlBinding,
+        Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 1772901129380550674, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_FloatArgument
+      value: -0.2
+      objectReference: {fileID: 0}
     - target: {fileID: 1939274400332705055, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -4855,10 +5133,6 @@ PrefabInstance:
     - target: {fileID: 2066814102956862180, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2321769455602294809, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
-      propertyPath: m_Name
-      value: DeskSimpleHub (3)
       objectReference: {fileID: 0}
     - target: {fileID: 2321769455602294809, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
       propertyPath: m_Name
@@ -4921,6 +5195,27 @@ PrefabInstance:
     - target: {fileID: 4155773608275247107, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
       propertyPath: m_SizeDelta.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4439855646469445164, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4439855646469445164, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 433069548}
+    - target: {fileID: 4439855646469445164, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: SetPatternZigZag
+      objectReference: {fileID: 0}
+    - target: {fileID: 4439855646469445164, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: CSharpUnityPlayground.IntegratedDemo.Interaction.DeskControlBinding,
+        Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 4439855646469445164, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_FloatArgument
+      value: -0.2
       objectReference: {fileID: 0}
     - target: {fileID: 4464733616139087301, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
       propertyPath: m_AnchorMax.y
@@ -5025,6 +5320,27 @@ PrefabInstance:
     - target: {fileID: 7226559346810888685, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7311761985019169601, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7311761985019169601, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 433069548}
+    - target: {fileID: 7311761985019169601, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: SetPatternLinear
+      objectReference: {fileID: 0}
+    - target: {fileID: 7311761985019169601, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: CSharpUnityPlayground.IntegratedDemo.Interaction.DeskControlBinding,
+        Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 7311761985019169601, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_FloatArgument
+      value: -0.2
       objectReference: {fileID: 0}
     - target: {fileID: 7321091772611138738, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
       propertyPath: m_Text
@@ -5893,6 +6209,27 @@ PrefabInstance:
       propertyPath: m_Text
       value: Activar / Quitar Rivales
       objectReference: {fileID: 0}
+    - target: {fileID: 1772901129380550674, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1772901129380550674, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 433069548}
+    - target: {fileID: 1772901129380550674, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: ToggleRivals
+      objectReference: {fileID: 0}
+    - target: {fileID: 1772901129380550674, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: CSharpUnityPlayground.IntegratedDemo.Interaction.DeskControlBinding,
+        Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 1772901129380550674, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_FloatArgument
+      value: -0.2
+      objectReference: {fileID: 0}
     - target: {fileID: 2066814102956862180, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -6038,10 +6375,6 @@ PrefabInstance:
     - target: {fileID: 6312831024819933232, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2321769455602294809, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
-      propertyPath: m_Name
-      value: DeskSimpleHub (8)
       objectReference: {fileID: 0}
     - target: {fileID: 7197820976593606982, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
       propertyPath: m_SizeDelta.y
@@ -6471,6 +6804,23 @@ PrefabInstance:
       propertyPath: m_SizeDelta.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4439855646469445164, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 433069548}
+    - target: {fileID: 4439855646469445164, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: ForceLowBatteryDrone2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4439855646469445164, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: CSharpUnityPlayground.IntegratedDemo.Interaction.DeskControlBinding,
+        Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 4439855646469445164, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_FloatArgument
+      value: -0.2
+      objectReference: {fileID: 0}
     - target: {fileID: 4464733616139087301, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -6547,10 +6897,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2321769455602294809, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
-      propertyPath: m_Name
-      value: DeskSimpleHub (9)
-      objectReference: {fileID: 0}
     - target: {fileID: 7197820976593606982, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
       propertyPath: m_SizeDelta.y
       value: 0
@@ -6578,6 +6924,27 @@ PrefabInstance:
     - target: {fileID: 7226559346810888685, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7311761985019169601, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7311761985019169601, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 433069548}
+    - target: {fileID: 7311761985019169601, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: ForceLowBatteryDrone1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7311761985019169601, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: CSharpUnityPlayground.IntegratedDemo.Interaction.DeskControlBinding,
+        Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 7311761985019169601, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_FloatArgument
+      value: -0.2
       objectReference: {fileID: 0}
     - target: {fileID: 7336823857474100357, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
       propertyPath: m_AnchorMax.y
@@ -7017,6 +7384,27 @@ PrefabInstance:
       propertyPath: m_Name
       value: MiddleLeftButton
       objectReference: {fileID: 0}
+    - target: {fileID: 1772901129380550674, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1772901129380550674, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 433069548}
+    - target: {fileID: 1772901129380550674, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: StepGlobalSpeed
+      objectReference: {fileID: 0}
+    - target: {fileID: 1772901129380550674, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: CSharpUnityPlayground.IntegratedDemo.Interaction.DeskControlBinding,
+        Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 1772901129380550674, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_FloatArgument
+      value: 0.2
+      objectReference: {fileID: 0}
     - target: {fileID: 1939274400332705055, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -7123,6 +7511,27 @@ PrefabInstance:
       propertyPath: m_SizeDelta.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4439855646469445164, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 4439855646469445164, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 433069548}
+    - target: {fileID: 4439855646469445164, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: StepSpawnRate
+      objectReference: {fileID: 0}
+    - target: {fileID: 4439855646469445164, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: CSharpUnityPlayground.IntegratedDemo.Interaction.DeskControlBinding,
+        Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 4439855646469445164, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_FloatArgument
+      value: 0.2
+      objectReference: {fileID: 0}
     - target: {fileID: 4464733616139087301, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -7199,10 +7608,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2321769455602294809, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
-      propertyPath: m_Name
-      value: DeskSimpleHub (10)
-      objectReference: {fileID: 0}
     - target: {fileID: 7197820976593606982, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
       propertyPath: m_SizeDelta.y
       value: 0
@@ -7230,6 +7635,27 @@ PrefabInstance:
     - target: {fileID: 7226559346810888685, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7311761985019169601, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 7311761985019169601, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 433069548}
+    - target: {fileID: 7311761985019169601, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: StepGlobalSpeed
+      objectReference: {fileID: 0}
+    - target: {fileID: 7311761985019169601, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: CSharpUnityPlayground.IntegratedDemo.Interaction.DeskControlBinding,
+        Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 7311761985019169601, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_FloatArgument
+      value: -0.2
       objectReference: {fileID: 0}
     - target: {fileID: 7321091772611138738, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
       propertyPath: m_Text
@@ -7397,20 +7823,28 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5419331889293473514, guid: 76f3439a0ae796e4b81bee3f91f888ee, type: 3}
       propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
-      value: 1
+      value: 4
       objectReference: {fileID: 0}
+    - target: {fileID: 5419331889293473514, guid: 76f3439a0ae796e4b81bee3f91f888ee, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 433069548}
     - target: {fileID: 5419331889293473514, guid: 76f3439a0ae796e4b81bee3f91f888ee, type: 3}
       propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 5419331889293473514, guid: 76f3439a0ae796e4b81bee3f91f888ee, type: 3}
       propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: IncrementText
+      value: StepSpawnRate
       objectReference: {fileID: 0}
     - target: {fileID: 5419331889293473514, guid: 76f3439a0ae796e4b81bee3f91f888ee, type: 3}
       propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: UnityEngine.XR.Interaction.Toolkit.Samples.StarterAssets.IncrementUIText,
-        Unity.XR.Interaction.Toolkit.Samples.StarterAssets
+      value: CSharpUnityPlayground.IntegratedDemo.Interaction.DeskControlBinding,
+        Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 5419331889293473514, guid: 76f3439a0ae796e4b81bee3f91f888ee, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_FloatArgument
+      value: -0.2
       objectReference: {fileID: 0}
     - target: {fileID: 5419331889293473514, guid: 76f3439a0ae796e4b81bee3f91f888ee, type: 3}
       propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
@@ -7716,6 +8150,27 @@ PrefabInstance:
     - target: {fileID: 647640599880584560, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1772901129380550674, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1772901129380550674, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 433069548}
+    - target: {fileID: 1772901129380550674, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: DispatchFleet
+      objectReference: {fileID: 0}
+    - target: {fileID: 1772901129380550674, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: CSharpUnityPlayground.IntegratedDemo.Interaction.DeskControlBinding,
+        Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 1772901129380550674, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_FloatArgument
+      value: -0.2
       objectReference: {fileID: 0}
     - target: {fileID: 2066814102956862180, guid: d40bb50ced139cf499a42b7d5e14c2f7, type: 3}
       propertyPath: m_AnchorMax.y

@@ -209,6 +209,14 @@ namespace CSharpUnityPlayground.Core
                 alignment = TextAnchor.MiddleLeft
             };
 
+            GUIStyle introStyle = new GUIStyle(GUI.skin.label)
+            {
+                fontSize = 14,
+                wordWrap = true,
+                normal = { textColor = new Color(0.82f, 0.85f, 0.90f) },
+                alignment = TextAnchor.MiddleLeft
+            };
+
             GUIStyle statusStyle = new GUIStyle(GUI.skin.label)
             {
                 fontSize = 15,
@@ -268,11 +276,19 @@ namespace CSharpUnityPlayground.Core
 
             if (string.IsNullOrEmpty(_selectedCategoryId))
             {
-                DrawCategoriesCentered(innerX, innerY, innerW, bodyH, sectionTitleStyle, statusStyle, cardBoxStyle, cardTitleStyle, cardDescStyle, buttonStyle);
+                DrawCategoriesCentered(
+                    innerX, innerY, innerW, bodyH,
+                    sectionTitleStyle, introStyle, statusStyle,
+                    cardBoxStyle, cardTitleStyle, cardDescStyle, buttonStyle
+                );
             }
             else
             {
-                DrawCategoryItemsCentered(innerX, innerY, innerW, bodyH, sectionTitleStyle, statusStyle, cardBoxStyle, cardTitleStyle, cardDescStyle, buttonStyle);
+                DrawCategoryItemsCentered(
+                    innerX, innerY, innerW, bodyH,
+                    sectionTitleStyle, statusStyle,
+                    cardBoxStyle, cardTitleStyle, cardDescStyle, buttonStyle
+                );
             }
 
             float footerY = margin + outerH - footerH - 12f;
@@ -287,18 +303,28 @@ namespace CSharpUnityPlayground.Core
             float w,
             float h,
             GUIStyle headerStyle,
+            GUIStyle introStyle,
             GUIStyle statusStyle,
             GUIStyle cardBoxStyle,
             GUIStyle cardTitleStyle,
             GUIStyle cardDescStyle,
             GUIStyle buttonStyle)
         {
-            const float headerH = 34f;
+            const float headerH = 32f;
+            const float introH = 38f;
+
             GUI.Label(new Rect(x, y, w * 0.55f, headerH), "Categorías", headerStyle);
             GUI.Label(new Rect(x + w * 0.55f, y, w * 0.45f, headerH), _statusMessage, statusStyle);
 
-            float gridTop = y + headerH + 10f;
-            float gridH = Mathf.Max(180f, h - headerH - 14f);
+            float introY = y + headerH + 2f;
+            GUI.Label(
+                new Rect(x, introY, w, introH),
+                "Espacio de pruebas de C# y Unity (Unity 6000.3.10f1) centrado en el código: LINQ, patrones, grafos, steering, IA, simulación y estructuras de datos. Elige una categoría para abrir cada escena.",
+                introStyle
+            );
+
+            float gridTop = introY + introH + 8f;
+            float gridH = Mathf.Max(160f, h - (gridTop - y) - 4f);
 
             const int cols = 4;
             const int rows = 2;
@@ -306,7 +332,7 @@ namespace CSharpUnityPlayground.Core
             const float gapY = 16f;
 
             float cardW = (w - gapX * (cols - 1)) / cols;
-            float cardH = Mathf.Clamp((gridH - gapY * (rows - 1)) / rows, 150f, 225f);
+            float cardH = Mathf.Clamp((gridH - gapY * (rows - 1)) / rows, 135f, 225f);
 
             float totalRowsH = rows * cardH + (rows - 1) * gapY;
             float startY = gridTop + Mathf.Max(0f, (gridH - totalRowsH) * 0.5f);

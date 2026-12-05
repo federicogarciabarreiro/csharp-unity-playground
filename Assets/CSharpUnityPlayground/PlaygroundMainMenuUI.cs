@@ -74,12 +74,6 @@ namespace CSharpUnityPlayground.Core
                 id = "07",
                 title = "07. Async y Estructuras",
                 description = "Tareas asíncronas con async/await y cancelación, más Queue (FIFO) y Stack (LIFO)."
-            },
-            new CategoryInfo
-            {
-                id = "08",
-                title = "08. Demo Integrada y XR",
-                description = "Por ahora incluye una escena de prueba XR; la demo de logística sigue pendiente."
             }
         };
 
@@ -136,9 +130,7 @@ namespace CSharpUnityPlayground.Core
             new ModuleItem { categoryId = "06", title = "Time y Replay System", detailedExplanation = "Guarda las últimas 15 snapshots con marcas verdes y reproduce con fantasma.", sceneName = "Scene_63_TimeReplay" },
 
             new ModuleItem { categoryId = "07", title = "Async y Cancelación", detailedExplanation = "Ejecuta lotes asíncronos con async/await y CancellationTokenSource.", sceneName = "Scene_71_AsyncTasks" },
-            new ModuleItem { categoryId = "07", title = "Queue (FIFO) y Stack (LIFO)", detailedExplanation = "Compara cola FIFO (izquierda sin reacomodar) y pila LIFO con Peek.", sceneName = "Scene_72_DataStructures" },
-
-            new ModuleItem { categoryId = "08", title = "Demo XR", detailedExplanation = "Escena de prueba para interacción espacial / XR.", sceneName = "Scene_91_XRDemo" }
+            new ModuleItem { categoryId = "07", title = "Queue (FIFO) y Stack (LIFO)", detailedExplanation = "Compara cola FIFO (izquierda sin reacomodar) y pila LIFO con Peek.", sceneName = "Scene_72_DataStructures" }
         };
 
         private string _selectedCategoryId;

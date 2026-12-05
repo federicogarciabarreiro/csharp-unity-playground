@@ -382,9 +382,6 @@ MonoBehaviour:
     title: 07. Async y Estructuras
     description: "Tareas as\xEDncronas con async/await y cancelaci\xF3n, m\xE1s Queue
       (FIFO) y Stack (LIFO)."
-  - id: 08
-    title: 08. Demo Integrada y XR
-    description: "Por ahora incluye una escena de prueba XR; la demo de log\xEDstica sigue pendiente."
   items:
   - categoryId: 01
     title: Add / Remove Immutable
@@ -590,10 +587,6 @@ MonoBehaviour:
     detailedExplanation: Compara cola FIFO (izquierda sin reacomodar) y pila LIFO
       con Peek.
     sceneName: Scene_72_DataStructures
-  - categoryId: 08
-    title: Demo XR
-    detailedExplanation: "Escena de prueba para interacci\xF3n espacial / XR."
-    sceneName: Scene_91_XRDemo
 --- !u!114 &1714860663
 MonoBehaviour:
   m_ObjectHideFlags: 0

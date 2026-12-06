@@ -209,12 +209,12 @@ namespace CSharpUnityPlayground.Core
                 alignment = TextAnchor.MiddleLeft
             };
 
-            GUIStyle introStyle = new GUIStyle(GUI.skin.label)
+          GUIStyle introStyle = new GUIStyle(GUI.skin.label)
             {
-                fontSize = 14,
+                fontSize = 16,
                 wordWrap = true,
-                normal = { textColor = new Color(0.82f, 0.85f, 0.90f) },
-                alignment = TextAnchor.MiddleLeft
+                normal = { textColor = new Color(0.86f, 0.89f, 0.94f) },
+                alignment = TextAnchor.MiddleCenter
             };
 
             GUIStyle statusStyle = new GUIStyle(GUI.skin.label)
@@ -310,20 +310,23 @@ namespace CSharpUnityPlayground.Core
             GUIStyle cardDescStyle,
             GUIStyle buttonStyle)
         {
-            const float headerH = 32f;
-            const float introH = 38f;
+            const float headerH = 34f;
+            const float introH = 48f;
 
             GUI.Label(new Rect(x, y, w * 0.55f, headerH), "Categorías", headerStyle);
             GUI.Label(new Rect(x + w * 0.55f, y, w * 0.45f, headerH), _statusMessage, statusStyle);
 
-            float introY = y + headerH + 2f;
+            float introW = Mathf.Min(w, 1100f);
+            float introX = x + (w - introW) * 0.5f;
+            float introY = y + headerH + 6f;
+
             GUI.Label(
-                new Rect(x, introY, w, introH),
+                new Rect(introX, introY, introW, introH),
                 "Espacio de pruebas de C# y Unity (Unity 6000.3.10f1) centrado en el código: LINQ, patrones, grafos, steering, IA, simulación y estructuras de datos. Elige una categoría para abrir cada escena.",
                 introStyle
             );
 
-            float gridTop = introY + introH + 8f;
+            float gridTop = introY + introH + 14f;
             float gridH = Mathf.Max(160f, h - (gridTop - y) - 4f);
 
             const int cols = 4;

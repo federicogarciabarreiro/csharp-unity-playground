@@ -7,7 +7,7 @@ Está montado en Unity 6000.3.10f1. En la [guía de demos](DEMO_GUIDE.md) resumo
 - [Despliegue en WebGL](https://csharp-unity-playground.fedegarbar.workers.dev)
 
 <p align="center">
-  <img src="Media/Demo.jpg" alt="Demo" width="400">
+  <img src="Media/Demo.jpg" alt="Demo" width="600">
 </p>
 
 ## Módulos
